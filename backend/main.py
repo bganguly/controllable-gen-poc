@@ -68,7 +68,7 @@ def _extract_spec_anthropic(prompt: str, prev_spec: dict | None, feedback: str |
         user_msg = f"User description: {prompt}\n\nReturn a JSON control spec:\n{CONTROL_SPEC_SCHEMA}"
 
     resp = _anthropic.messages.create(
-        model="claude-sonnet-5",
+        model="claude-sonnet-5-5",
         max_tokens=1024,
         system=system,
         messages=[{"role": "user", "content": user_msg}],
@@ -81,7 +81,7 @@ def _extract_spec_anthropic(prompt: str, prev_spec: dict | None, feedback: str |
 
 def _critique_anthropic(image_b64: str, spec: dict, original_prompt: str) -> str:
     resp = _anthropic.messages.create(
-        model="claude-sonnet-5",
+        model="claude-sonnet-5-5",
         max_tokens=512,
         messages=[{
             "role": "user",
